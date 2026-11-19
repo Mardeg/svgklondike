@@ -1585,6 +1585,8 @@ function selectTexture(textureValue, labelText, event, readOnly) {
     const tt = document.getElementById("tabletop");
     const landscapeLayer = document.getElementById("landscape-layer");
     const tabletopBorder = document.getElementById("tabletop-border");
+	const neb = document.getElementById("aneb");
+	neb?.setAttribute("display", "none");
     if (textureValue === "landscape") {
         tt.removeAttribute("filter");
         tt.setAttribute("fill", "transparent");
@@ -1593,13 +1595,14 @@ function selectTexture(textureValue, labelText, event, readOnly) {
 	} else {
 		landscapeLayer?.setAttribute("display", "none");
 		tabletopBorder?.setAttribute("display", "none");
-        if (["felt", "illusion"].includes(textureValue)) {
-            tt.setAttribute("fill", textureChoice(textureValue));
-            tt.removeAttribute("filter");
-        } else {
-            tt.setAttribute("fill", "#361D0B");
-            tt.setAttribute("filter", textureChoice(textureValue));
-        }
+		if (["felt", "illusion"].includes(textureValue)) {
+		    tt.setAttribute("fill", textureChoice(textureValue));
+		    tt.removeAttribute("filter");
+		} else {
+			if (textureValue === "nebula") neb?.setAttribute("display", "inline");
+		    tt.setAttribute("fill", "#361D0B");
+		    tt.setAttribute("filter", textureChoice(textureValue));
+		}
     }
 }
 let gAutoFinishInProgress = false;
@@ -1917,6 +1920,7 @@ function init() {
   </filter>
   <filter id="wood"><feTurbulence baseFrequency=".002 .02" numOctaves="9" result="n"/><feDiffuseLighting surfaceScale="9" lighting-color="#BA8C63"><feDistantLight elevation="60" azimuth="-90"/></feDiffuseLighting><feDisplacementMap in2="n" scale="50"/></filter>
   <filter id="nebula"><feTurbulence baseFrequency=".01" numOctaves="8" type="fractalNoise"/><feDisplacementMap scale="80"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1.2 -.2"/><feColorMatrix result="n" values="2 0 0 0 -.6 .3 0 .5 .5 -.5 0 0 .1 0 .1 0 0 0 1 0"/><feTurbulence baseFrequency=".2" result="s"/><feTurbulence baseFrequency=".1"/><feBlend in="s"/><feColorMatrix values="0 0 0 9 -6 0 0 0 9 -6 0 0 0 9 -6 0 0 0 0 1"/><feBlend in="n"/></filter>
+  <radialGradient id="cn"><stop stop-color="#258"/><stop offset=".25" stop-color="#7cc"/><stop offset=".4" stop-color="#c51"/><stop offset=".5" stop-opacity="0"/></radialGradient><filter id="dn"><feTurbulence baseFrequency=".2"/><feColorMatrix values="0 0 0 9 -5 0 0 0 9 -5 0 0 0 9 -5 0 0 0 9 -5" result="sn"/><feTurbulence type="fractalNoise" baseFrequency=".01" numOctaves="5"/><feDisplacementMap in="SourceGraphic" scale="99"/><feBlend in="sn" mode="screen"/></filter>
     <filter id="blurMe">
       <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
     </filter>
@@ -2649,6 +2653,7 @@ function init() {
     <use id="landscape-layer" href="#landscape" x="20" y="-206" width="2129" height="1166" display="none" />
 </g>
 <use id="tabletop-border" href="#tabletop" fill="none" pointer-events="none" display="none" />
+<circle id="aneb" r="71%" cy="31%" fill="url(#cn)" filter="url(#dn)" display="none"><animate attributeName="cx" from="-50%" to="150%" dur="99s" repeatCount="indefinite"/></circle>
 <g id="timer" transform="translate(1000,-250)" font-size="48px" font-family="serif" font-weight="900" mask="url(#tiMask)" filter="url(#glower)" >
 	<text id="minutesX10" x="36,38,36,36,36,36,36,36,36,36"
 		y="60,100,140,180,220,260,300,340,380,420">0123456789</text>
@@ -2864,7 +2869,7 @@ function init() {
         <text class="dropdown-text" x="505" y="-51" data-trans="wood">Woodgrain</text>
       </g>
       <!-- Nebula -->
-      <g onclick="selectTexture('nebula', textureLabel('nebul'), event)">
+      <g onclick="if(document.getElementById('aneb').getAttribute('display')==='none'){document.querySelector('svg').setCurrentTime(0)}selectTexture('nebula', textureLabel('nebul'), event)">
         <rect class="dropdown-option-bg" x="490" y="-29" width="300" height="80"/>
         <text class="dropdown-text" x="505" y="29" data-trans="nebul">Nebula</text>
       </g>

@@ -1845,7 +1845,7 @@ function setGlobalVolume(volumeLevel,mutoggle) {
 const initLandscape = ((d, r) => {
     return () => {
         let Y = "SourceGraphic", Z = "ChannelSelector";
-        const rX=()=>{const p=[0,20,50,100,180,720,800,850,880,900];return p[Math.floor(Math.random()*p.length)]};
+        const rX=()=>{const p=[0,20,50,100,180,720,800,850,880,900];return p[Math.floor(r()*p.length)]};
         const container = d.getElementById("landscape");
         if (container) {
             container.querySelectorAll("feDisplacementMap").forEach(m => {
@@ -1871,7 +1871,7 @@ const initLandscape = ((d, r) => {
         ["MLw", "MLz", "MLq", "MLv"].forEach(i => N(i, "seed", r() * 1000 | 0));
         const L = (b, v) => { const s = b + (r() * v - v / 2), c1 = 200 + (r() * 100 - 50), y1 = b + (r() * v - v / 2), m = 500 + (r() * 100 - 50), my = b + (r() * v - v / 2), e = b + (r() * v - v / 2); return `M-50 558L-50 ${s}Q${c1} ${y1} ${m} ${my}T1050 ${e}L1050 558Z`; };
         [["MLa", 360, 60], ["MLb", 410, 50], ["MLf", 440, 40], ["MLd", 470, 40], ["MLe", 510, 30]].forEach(([i, y, v]) => N(i, "d", L(y, v)));
-        const rF=document.getElementById("flightpath");rF.setAttribute("values", rX() + " -96;500 500");d.querySelector("svg").setCurrentTime(0);rF.beginElement();
+        const rF=document.getElementById("flightpath");rF.setAttribute("path",`M${rX()} -96L500 500`);d.querySelector("svg").setCurrentTime(0);rF.beginElement();
     };
 })(document, Math.random);
 
@@ -1943,7 +1943,7 @@ function init() {
     </pattern>
     <g id="wings"><path fill="none" stroke="#301800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <animate attributeName="d" dur="1s" repeatCount="indefinite" values="M 10,25 A 45,35 0 0,1 50,50 A 45,35 0 0,1 89,25;M 5,50 A 45,15 0 0,1 50,50 A 45,15 0 0,1 94,50;M 10,75 A 45,35 0 0,1 50,50 A 45,35 0 0,1 89,75;M 5,50 A 45,15 0 0,1 50,50 A 45,15 0 0,1 94,50;M 10,25 A 45,35 0 0,1 50,50 A 45,35 0 0,1 89,25"/>
-      </path><animateTransform begin="flightpath.begin" attributeName="transform" type="scale" values="1; 0" dur="99s" calcMode="spline" keyTimes="0; 1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" dur="11s" repeatCount="indefinite" values="0;0 50 50;360 50 50" keyTimes="0;.9;1"/></path><animateTransform begin="flightpath.begin" attributeName="transform" type="scale" values="1;0" dur="99s" calcMode="spline" keyTimes="0;1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite"/>
     </g>
 	<symbol id="landscape" viewBox="0 0 999 558">
 		<clipPath id="MLK"><rect width="999" height="558"/></clipPath>
@@ -1967,7 +1967,7 @@ function init() {
 			<path id="MLb" fill="url(#MLj)" filter="url(#MLy)"/>
 			<path id="MLf" fill="url(#MLc)" filter="url(#MLu)"/>
 			<use href="#wings">
-				<animateTransform id="flightpath" attributeName="transform" type="translate" dur="99s" calcMode="spline" keyTimes="0; 1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite" onrepeat="const p=[0,20,50,100,180,720,800,850,880,900];this.setAttribute('values',p[Math.floor(Math.random()*p.length)] + ' -96;500 500')"/>
+				<animateMotion id="flightpath" dur="99s" calcMode="spline" keyTimes="0; 1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite" onrepeat="const p=[0,20,50,100,180,720,800,850,880,900];this.setAttribute('path',`M${rX()} -96L500 500`));"/>
 			</use>
 			<path id="MLd" fill="url(#MLo)" filter="url(#MLx)"/>
 			<path id="MLe" fill="url(#MLt)" filter="url(#MLp)"/>

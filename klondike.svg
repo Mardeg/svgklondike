@@ -1967,7 +1967,7 @@ function init() {
 			<path id="MLb" fill="url(#MLj)" filter="url(#MLy)"/>
 			<path id="MLf" fill="url(#MLc)" filter="url(#MLu)"/>
 			<use href="#wings">
-				<animateMotion id="flightpath" dur="99s" calcMode="spline" keyTimes="0; 1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite" onrepeat="const p=[0,20,50,100,180,720,800,850,880,900];this.setAttribute('path',`M${rX()} -96L500 500`));"/>
+				<animateMotion id="flightpath" dur="99s" calcMode="spline" keyTimes="0; 1" keySplines="0.1 0.8 0.3 1" repeatCount="indefinite" onrepeat="const p=[0,20,50,100,180,720,800,850,880,900];this.setAttribute('path',`M${p[Math.floor(Math.random()*p.length)]} -96L500 500`);"/>
 			</use>
 			<path id="MLd" fill="url(#MLo)" filter="url(#MLx)"/>
 			<path id="MLe" fill="url(#MLt)" filter="url(#MLp)"/>

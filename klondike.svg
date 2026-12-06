@@ -56,7 +56,7 @@ svg {color-scheme: light dark; background-color: light-dark(#BBB,#333); height:1
 #colon{
 	animation:colon 0.5s 0.25s linear 12000 alternate;
 }
-#tabletop:not([stroke="brown"]) + #timer > text,
+#tabletop:not([stroke="brown"]) ~ #timer > text,
 :has(> #help:hover) > #timer > text,
 :has(> #help:focus) > #timer > text,
 :has(> #help:active) > #timer > text {
@@ -99,8 +99,8 @@ g[id^="foundation_"] image[enable="false"]{opacity:0}
 @media (orientation: portrait) {
 	svg > g:not(#rotateOverlay) { 
 		opacity: 0.3; pointer-events: none; 
-		}
-	#rotateOverlay { display: block; } }
+	}
+	#rotateOverlay { display: block; }
 }
 /* ]]> */
 </style>

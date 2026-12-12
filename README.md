@@ -76,5 +76,5 @@ Other places this game is at:
 * [funinbrowser](https://www.funinbrowser.com/?g=383)
 * [browsergamestop](https://browsergamestop.com/games/svg-klondike)
 * [votekicker](https://votekicker.com/projects/svg-klondike)
-* [wayback](https://web.archive.org/web/20261114061331id_/https://svgklondike.pages.dev/)
+* [upstartradar](https://upstartradar.com/p/svg-klondike-solitaire)
 * [html-lol](https://html-lol.lovable.app/p/svg-klondike-nb6p8)
